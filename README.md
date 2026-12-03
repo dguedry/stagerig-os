@@ -42,6 +42,16 @@ stagerig-os-check
 
 It only looks, and lists anything marked **FIX** or **LOOK**.
 
+## Videos
+
+Once it is installed, these show StageRig, the live host, from the first sound on:
+
+- [Getting started](https://youtu.be/G7FDVrumcHo), seven minutes: sounds, your keyboard, a first song with parts, and a set list
+- [Songs Deep Dive](https://youtu.be/_7hSR03C2M0): parts, charts, backing tracks, vamps and set lists
+- [Backing Tracks and Vamps](https://youtu.be/_arxwgpEyEo)
+- [Program Changes: a Sound, the Part, or the Song](https://youtu.be/Hr49B8ll1YY)
+- [More Inputs, Footswitches, Knobs and MIDI Out](https://youtu.be/ZqcZiUOXNwM)
+
 ## What you get
 
 | | |
