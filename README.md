@@ -52,6 +52,7 @@ Once it is installed, these show StageRig, the live host, from the first sound o
 - [Program Changes: a Sound, the Part, or the Song](https://youtu.be/Hr49B8ll1YY)
 - [More Inputs, Footswitches, Knobs and MIDI Out](https://youtu.be/ZqcZiUOXNwM)
 - [One Kontakt, Many Sounds](https://youtu.be/avoNLoR18ag): shared instruments, one plugin played by many sounds
+- [Guitar and Vocals](https://youtu.be/_ie8HaUfN8E): a tuner, input effects, one shared reverb, the mixer and parts that fade
 
 ## What you get
 
