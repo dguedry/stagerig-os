@@ -46,13 +46,13 @@ It only looks, and lists anything marked **FIX** or **LOOK**.
 
 Once it is installed, these show StageRig, the live host, from the first sound on:
 
-- [Getting started](https://youtu.be/Sr8G9v3juow), seven minutes: sounds, your keyboard, a first song with parts, and a set list
-- [Songs Deep Dive](https://youtu.be/Dzg-mLhxl9g): parts, charts, backing tracks, vamps and set lists
-- [Backing Tracks and Vamps](https://youtu.be/HX7nikxUgh8)
-- [Program Changes: a Sound, the Part, or the Song](https://youtu.be/Hr49B8ll1YY)
-- [More Inputs, Footswitches, Knobs and MIDI Out](https://youtu.be/ZqcZiUOXNwM)
-- [One Kontakt, Many Sounds](https://youtu.be/avoNLoR18ag): shared instruments, one plugin played by many sounds
-- [Guitar and Vocals](https://youtu.be/_ie8HaUfN8E): a tuner, input effects, one shared reverb, the mixer and parts that fade
+- [Getting started](https://youtu.be/dHlwBTGVBUM), seven minutes: sounds, your keyboard, a first song with parts, and a set list
+- [Songs Deep Dive](https://youtu.be/ciZ_Tz5RQE0): parts, charts, backing tracks, vamps and set lists
+- [Backing Tracks and Vamps](https://youtu.be/DOSmnfzg6eM)
+- [Program Changes: a Sound, the Part, or the Song](https://youtu.be/sGqH6mEmuDo)
+- [More Inputs, Footswitches, Knobs and MIDI Out](https://youtu.be/NYWVRT6iJPI)
+- [One Kontakt, Many Sounds](https://youtu.be/MXAOd-bzDJw): shared instruments, one plugin played by many sounds
+- [Guitar and Vocals](https://youtu.be/8IXbBv9E07M): a tuner, input effects, one shared reverb, the mixer and parts that fade
 
 ## What you get
 
