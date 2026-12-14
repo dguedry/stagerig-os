@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=StageRig OS C: drive bookmark
+Comment=Adds VST Environment's Windows C: drive to the file manager's sidebar, once
+Exec=/usr/libexec/stagerig-os/bookmark-c-drive
+NoDisplay=true
+X-GNOME-Autostart-Delay=15

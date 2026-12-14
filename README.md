@@ -92,6 +92,7 @@ It also gives the computer the StageRig look. All of it is a default that
 | Dark style with the orange accent | `/usr/share/glib-2.0/schemas/90_stagerig-os.gschema.override` |
 | The dock: StageRig, VST Environment, Volume Control, qpwgraph, the browser and the file manager, and no drives | same file |
 | The same four launchers added to a dock you have already rearranged, once each; take one out and it stays out | `/usr/libexec/stagerig-os/pin-dock`, at login |
+| VST Environment's Windows C: drive in the file manager's sidebar and in Open and Save windows, added once after VST Environment first runs; remove it and it stays removed | `/usr/libexec/stagerig-os/bookmark-c-drive`, at login |
 | Boot, shutdown and disk-password screens: the StageRig wordmark over a spinner | Plymouth theme `stagerig` in `/usr/share/plymouth/themes` |
 | The wordmark on the login screen | `/usr/share/stagerig-os/logo.svg` |
 

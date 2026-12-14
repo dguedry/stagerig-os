@@ -1,0 +1,60 @@
+#!/usr/bin/python3
+"""Put VST Environment's Windows C: drive in the file manager's sidebar.
+
+Windows plugins and their sounds live inside VST Environment's Wine prefix,
+in a hidden folder. A bookmark makes that drive one click away in Files and
+in every Open and Save window.
+
+The bookmark is added once, after VST Environment has made the drive (the
+first login only installs the app, so this is usually the login after it was
+first opened). Remove it from the sidebar and it stays removed.
+
+    bookmark-c-drive            at login (the autostart entry)
+    bookmark-c-drive --print    say what it would do; change nothing
+"""
+import os
+import sys
+from pathlib import Path
+
+LABEL = "Windows C: drive"
+
+
+def main():
+    dry = "--print" in sys.argv[1:]
+    home = Path.home()
+    # VST Environment keeps its prefix here in the Flatpak and in a native install.
+    drive = home / ".local/share/vstenv/prefix/drive_c"
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or home / ".config")
+    record = config / "stagerig-os/c-drive-bookmarked"
+    bookmarks = config / "gtk-3.0/bookmarks"
+
+    if record.exists():
+        return 0
+    if not drive.is_dir():
+        if dry:
+            print("VST Environment has not made its C: drive yet; nothing to add")
+        return 0                       # try again at the next login
+    if not bookmarks.exists():
+        # Written at login with the home folders; making it here would hide them.
+        if dry:
+            print("no bookmarks file yet; nothing to add")
+        return 0
+
+    uri = drive.as_uri()
+    lines = bookmarks.read_text(encoding="utf-8").splitlines()
+    have = any(line.split(" ", 1)[0].rstrip("/") == uri for line in lines)
+    if dry:
+        print("already in the sidebar" if have else f"would add: {uri} {LABEL}")
+        return 0
+    if not have:
+        text = "\n".join(lines + [f"{uri} {LABEL}"]) + "\n"
+        tmp = bookmarks.with_name(bookmarks.name + ".stagerig-tmp")
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, bookmarks)
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.touch()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

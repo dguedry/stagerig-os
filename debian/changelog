@@ -1,3 +1,11 @@
+stagerig-os (0.4.3) stable; urgency=medium
+
+  * VST Environment's Windows C: drive is in the file manager's sidebar
+    (and in Open and Save windows), added at the login after VST
+    Environment is first opened. Remove it and it stays removed.
+
+ -- Donnie Guedry <dguedry@gmail.com>  Mon, 14 Dec 2026 16:00:00 -0600
+
 stagerig-os (0.4.2) stable; urgency=medium
 
   * A dock that has been rearranged gets StageRig, VST Environment, Volume
