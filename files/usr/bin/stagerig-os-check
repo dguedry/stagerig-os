@@ -53,6 +53,13 @@ if command -v rfkill >/dev/null 2>&1 && rfkill -n -o TYPE,SOFT 2>/dev/null | gre
     look "Bluetooth is on: switch it off in the top-right menu unless you use it"
 fi
 
+section "Remote access"
+if systemctl is-active --quiet ssh.socket 2>/dev/null || systemctl is-active --quiet ssh.service 2>/dev/null; then
+    ok "SSH is on: ssh $(id -un)@$(uname -n).local"
+else
+    look "SSH is off: sudo systemctl enable --now ssh.socket"
+fi
+
 section "Sound system"
 for s in pipewire pipewire-pulse wireplumber; do
     systemctl --user is-active -q "$s" 2>/dev/null && ok "$s is running" || fix "$s is not running"

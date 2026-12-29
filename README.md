@@ -81,6 +81,7 @@ Once it is installed, these show StageRig, the live host, from the first sound o
 | Screen never blanks, computer never sleeps | `/etc/dconf/db/local.d/00-stagerig` | Defaults; Settings can still change them |
 | Background jobs off: the out-of-memory daemon, crash reports, printer search, modem probing, and the timers for firmware lists, the manual index, apt and the weekly disk trim | listed in `/var/lib/stagerig-os/quieted` | Each wakes when it likes, and one missed while the computer was off runs just after you switch it on. `stagerig-os-update` trims the disk and refreshes the firmware list instead |
 | Wifi power saving off | `/etc/NetworkManager/conf.d/stagerig-wifi-powersave-off.conf` | The radio stays awake, so the tablet does not pause |
+| SSH on, with a password or a key | Ubuntu's `openssh-server`, with its own settings | The rig can be reached from another computer, with no screen or keyboard on it |
 | File indexer off | masked in `/etc/systemd/user` | It reads whole sample libraries whenever it likes |
 
 It also gives the computer the StageRig look. All of it is a default that
@@ -126,6 +127,26 @@ That updates Ubuntu, StageRig, StageRig OS, snaps and Flatpaks, and trims
 the disk.
 `stagerig-os-check` reminds you after thirty days.
 
+## Reaching it from another computer
+
+SSH is on from the start. Log in with your user name and password:
+
+```sh
+ssh you@computer-name.local
+```
+
+`stagerig-os-check` shows the exact line for your rig. To use a key instead of
+the password, run `ssh-copy-id` with the same address once. If you have switched
+on Ubuntu's firewall (it is off by default), let SSH through with
+`sudo ufw allow ssh`.
+
+Anyone on the same network can try to log in, so choose a good password. To
+switch SSH off, and keep it off through updates:
+
+```sh
+sudo systemctl disable --now ssh.socket ssh.service
+```
+
 ## When your audio interface arrives
 
 Any class-compliant USB interface works without a driver. Plug it in, open
@@ -140,8 +161,8 @@ step.
 - To change a PipeWire or WirePlumber setting, copy the file from `/usr/share`
   to the same place under `/etc` and edit the copy.
 - `sudo apt purge stagerig-os` removes every setting above and restores
-  automatic updates. StageRig, the plugins and VST Environment stay; remove
-  them separately if you want to.
+  automatic updates. StageRig, the plugins, VST Environment and the SSH server
+  (`openssh-server`) stay; remove them separately if you want to.
 
 ## Building it
 

@@ -32,6 +32,7 @@ Depends:
  flatpak,
  dconf-cli,
  libnotify-bin,
+ openssh-server,
  wget,
  kmod,
  plymouth-theme-spinner,
@@ -68,6 +69,7 @@ Description: turns Ubuntu into a rig for playing music live
     with sound devices that are never put to sleep;
   * no USB autosuspend, low swappiness, the ntsync driver for Wine;
   * a desktop that does not blank, sleep, index files or update by itself;
+  * SSH on, with a password or a key, to reach the rig from another computer;
   * the StageRig look: wallpaper, dark style, boot and login screens;
   * StageRig, a set of free instruments and effects, and General MIDI
     soundfonts; VST Environment (Windows plugins) for each user at first login.

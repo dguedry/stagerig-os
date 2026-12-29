@@ -1,3 +1,11 @@
+stagerig-os (0.4.5) stable; urgency=medium
+
+  * SSH is on by default, with a password or a key: the package brings in
+    openssh-server. Switched off, it stays off through updates.
+  * stagerig-os-check says whether SSH is on and how to connect.
+
+ -- Donnie Guedry <dguedry@gmail.com>  Tue, 29 Dec 2026 00:20:00 -0600
+
 stagerig-os (0.4.4) stable; urgency=medium
 
   * The sidebar bookmark is named "VST Environment C: drive".
