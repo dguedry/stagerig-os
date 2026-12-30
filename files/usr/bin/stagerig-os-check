@@ -59,6 +59,11 @@ if systemctl is-active --quiet ssh.socket 2>/dev/null || systemctl is-active --q
 else
     look "SSH is off: sudo systemctl enable --now ssh.socket"
 fi
+if systemctl is-active --quiet gnome-remote-desktop.service 2>/dev/null; then
+    ok "remote desktop is on: connect an RDP program to $(uname -n).local"
+else
+    ok "remote desktop is off (sudo stagerig-os-remote-desktop sets it up)"
+fi
 
 section "Sound system"
 for s in pipewire pipewire-pulse wireplumber; do
@@ -96,6 +101,15 @@ else
 fi
 
 section "Desktop"
+if [ -d /proc/acpi/button/lid ]; then
+    lid=ok
+    for p in HandleLidSwitch HandleLidSwitchExternalPower HandleLidSwitchDocked; do
+        v=$(busctl get-property org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager "$p" 2>/dev/null)
+        case "$v" in *'"ignore"'*|*'""'*) ;; *) lid="$p is ${v#s }" ;; esac
+    done
+    [ "$lid" = ok ] && ok "closing the lid leaves everything running" \
+        || look "closing the lid can stop the rig ($lid): restart; if it stays, look in /etc/systemd/logind.conf.d"
+fi
 grep -qs 'Unattended-Upgrade "0"' /etc/apt/apt.conf.d/99stagerig-manual-updates && ok "updates only when you ask" \
     || look "automatic updates are on: they can start during a show"
 stamp=/var/lib/apt/lists; age=$(( ( $(date +%s) - $(stat -c %Y "$stamp" 2>/dev/null || date +%s) ) / 86400 ))

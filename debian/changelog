@@ -1,3 +1,14 @@
+stagerig-os (0.4.6) stable; urgency=medium
+
+  * sudo stagerig-os-remote-desktop sets up GNOME's Remote Login: the rig's
+    desktop from another computer over RDP, with nobody logged in at the rig.
+    It is off until then, because it needs a password you choose.
+  * Closing a laptop's lid no longer puts it to sleep: programs, sound, USB
+    ports and network carry on. stagerig-os-check says so on a laptop.
+  * curl is included.
+
+ -- Donnie Guedry <dguedry@gmail.com>  Tue, 29 Dec 2026 19:05:00 -0600
+
 stagerig-os (0.4.5) stable; urgency=medium
 
   * SSH is on by default, with a password or a key: the package brings in

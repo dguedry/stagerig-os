@@ -1,0 +1,80 @@
+#!/bin/sh
+# StageRig OS: reach this computer's desktop from another one, over RDP.
+#
+#   sudo stagerig-os-remote-desktop          set it up and switch it on
+#   sudo stagerig-os-remote-desktop off      switch it off
+#   sudo stagerig-os-remote-desktop status   show whether it is on
+#
+# This is GNOME's Remote Login (Settings > System > Remote Desktop): nobody has
+# to be logged in at the rig. A first name and password, chosen here, open the
+# login screen; there you log in as usual, to your own desktop and home folder.
+set -e
+
+usage() { sed -n '4,6p' "$0" | sed 's/^# \{0,1\}//'; }
+case "${1:-on}" in
+    on|off|status) ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+[ "$(id -u)" -eq 0 ] || { echo "Run it with sudo: sudo stagerig-os-remote-desktop" >&2; exit 1; }
+
+service=gnome-remote-desktop.service
+account=gnome-remote-desktop
+export LC_ALL=C.UTF-8
+
+# grdctl mentions a missing TPM chip on every call; show what it says only when it fails.
+errors=$(mktemp); trap 'rm -f "$errors"' EXIT
+grd() { grdctl --system "$@" 2>"$errors" || { cat "$errors" >&2; return 1; }; }
+
+case "${1:-on}" in
+off)
+    # Only the service: "grdctl rdp disable" can leave a setting behind that
+    # keeps it off when it is switched on again.
+    systemctl disable --now "$service" 2>/dev/null
+    echo "Remote desktop is off."
+    exit 0 ;;
+status)
+    grd status
+    exit 0 ;;
+esac
+
+# Without a terminal grdctl reads no password, and says nothing about it.
+[ -t 0 ] || { echo "Run it in a terminal; over SSH: ssh -t you@rig sudo stagerig-os-remote-desktop" >&2; exit 1; }
+
+# The certificate that encrypts the connection. Made once, so that the other
+# computer keeps recognising this one.
+home=$(getent passwd "$account" | cut -d: -f6)
+certs="$home/.local/share/gnome-remote-desktop"
+if [ ! -s "$certs/tls.key" ] || [ ! -s "$certs/tls.crt" ]; then
+    runuser -u "$account" -- sh -c 'umask 077; mkdir -p "$1" && openssl req -x509 -newkey rsa:3072 -nodes \
+        -days 3650 -subj "/CN=$2" -keyout "$1/tls.key" -out "$1/tls.crt" 2>/dev/null' sh "$certs" "$(uname -n)"
+fi
+grd rdp set-tls-key "$certs/tls.key"
+grd rdp set-tls-cert "$certs/tls.crt"
+
+echo "Choose a name and password for connecting. They open the login screen, where"
+echo "you then log in as usual. Use a password that is not your login password."
+grdctl --system rdp set-credentials
+# Never switch it on without them.
+if [ "$(grd status --show-credentials | grep -cE '^[[:space:]]*(Username|Password): *(\((null|empty)\))?$')" -ne 0 ]; then
+    echo "No name or password was saved, so remote desktop was not switched on. Run it again." >&2
+    exit 1
+fi
+# Switched off in Settings before, it can take a second try to come on.
+on=0
+for _ in 1 2 3 4 5; do
+    grd rdp enable
+    systemctl enable "$service" 2>/dev/null
+    systemctl restart "$service"
+    sleep 2
+    if grd status | grep -q 'Status: enabled' && systemctl is-active --quiet "$service"; then on=1; break; fi
+done
+if [ "$on" -eq 0 ]; then
+    echo "Remote desktop did not come on. Look at: journalctl -u $service" >&2
+    exit 1
+fi
+
+echo
+echo "Remote desktop is on. Connect with any RDP program to: $(uname -n).local"
+echo "If you are already logged in at the rig, log out there first: the login screen"
+echo "otherwise offers to force that session to stop, StageRig included."

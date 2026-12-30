@@ -33,6 +33,9 @@ Depends:
  dconf-cli,
  libnotify-bin,
  openssh-server,
+ gnome-remote-desktop,
+ openssl,
+ curl,
  wget,
  kmod,
  plymouth-theme-spinner,
@@ -68,8 +71,10 @@ Description: turns Ubuntu into a rig for playing music live
   * PipeWire at one fixed rate, as the JACK server for every JACK program,
     with sound devices that are never put to sleep;
   * no USB autosuspend, low swappiness, the ntsync driver for Wine;
-  * a desktop that does not blank, sleep, index files or update by itself;
-  * SSH on, with a password or a key, to reach the rig from another computer;
+  * a desktop that does not blank, sleep, index files or update by itself,
+    and a laptop that plays on with its lid closed;
+  * SSH on, with a password or a key, to reach the rig from another computer,
+    and its desktop over RDP once stagerig-os-remote-desktop has set it up;
   * the StageRig look: wallpaper, dark style, boot and login screens;
   * StageRig, a set of free instruments and effects, and General MIDI
     soundfonts; VST Environment (Windows plugins) for each user at first login.

@@ -51,6 +51,8 @@ if [ "$1" = configure ]; then
 
     sysctl -q -p /usr/lib/sysctl.d/90-stagerig.conf 2>/dev/null || true
     modprobe -q ntsync 2>/dev/null || true
+    # The lid setting, without waiting for a restart. A reload keeps everyone logged in.
+    if [ -d /run/systemd/system ]; then systemctl reload systemd-logind.service >/dev/null 2>&1 || true; fi
 
     # The boot screen: StageRig's theme ahead of Ubuntu's (which registers at 110).
     update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth \

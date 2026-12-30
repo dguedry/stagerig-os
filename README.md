@@ -79,9 +79,11 @@ Once it is installed, these show StageRig, the live host, from the first sound o
 | `ntsync` loaded at start | `/usr/lib/modules-load.d/stagerig-os.conf` | Windows plugins use far less CPU |
 | No automatic updates (apt and snap) | `/etc/apt/apt.conf.d/99stagerig-manual-updates`, `stagerig-os-hold-snap-refresh.service` | Nothing downloads or restarts during a show |
 | Screen never blanks, computer never sleeps | `/etc/dconf/db/local.d/00-stagerig` | Defaults; Settings can still change them |
+| Closing a laptop's lid does nothing: no sleep, and the USB ports, sound and network stay on | `/usr/lib/systemd/logind.conf.d/50-stagerig-lid.conf` | The rig can play with its lid shut. The screen may lock; what is running carries on. Leave the vents clear, and do not put it in a bag switched on |
 | Background jobs off: the out-of-memory daemon, crash reports, printer search, modem probing, and the timers for firmware lists, the manual index, apt and the weekly disk trim | listed in `/var/lib/stagerig-os/quieted` | Each wakes when it likes, and one missed while the computer was off runs just after you switch it on. `stagerig-os-update` trims the disk and refreshes the firmware list instead |
 | Wifi power saving off | `/etc/NetworkManager/conf.d/stagerig-wifi-powersave-off.conf` | The radio stays awake, so the tablet does not pause |
 | SSH on, with a password or a key | Ubuntu's `openssh-server`, with its own settings | The rig can be reached from another computer, with no screen or keyboard on it |
+| Remote desktop (RDP) installed, off until you set it up | `sudo stagerig-os-remote-desktop` | It needs a password that only you can choose |
 | File indexer off | masked in `/etc/systemd/user` | It reads whole sample libraries whenever it likes |
 
 It also gives the computer the StageRig look. All of it is a default that
@@ -147,6 +149,30 @@ switch SSH off, and keep it off through updates:
 sudo systemctl disable --now ssh.socket ssh.service
 ```
 
+### Its desktop, over RDP
+
+Run this once on the rig, or over SSH:
+
+```sh
+sudo stagerig-os-remote-desktop
+```
+
+It asks you to choose a name and password for connecting, and switches on
+GNOME's **Remote Login**. Then connect to `computer-name.local` with any RDP
+program (Remote Desktop Connection on Windows, the Windows App on a Mac or
+tablet, Remmina on Linux). Nobody has to be logged in at the rig. The name and
+password you chose open its login screen; log in there as usual and you are on
+your own desktop, with your home folder, plugins and StageRig setups.
+
+One user has one desktop at a time. If you are already logged in at the rig,
+the login screen says so and offers **Force Stop**, which ends that session and
+everything running in it, StageRig included. **Never do that during a show.** To
+see and control the session that is already running, switch on **Desktop
+Sharing** in **Settings ▸ System ▸ Remote Desktop** instead.
+
+`sudo stagerig-os-remote-desktop off` switches Remote Login off. With Ubuntu's
+firewall on, let it through with `sudo ufw allow 3389/tcp`.
+
 ## When your audio interface arrives
 
 Any class-compliant USB interface works without a driver. Plug it in, open
@@ -163,6 +189,8 @@ step.
 - `sudo apt purge stagerig-os` removes every setting above and restores
   automatic updates. StageRig, the plugins, VST Environment and the SSH server
   (`openssh-server`) stay; remove them separately if you want to.
+  Remote desktop stays on too if you set it up: run
+  `sudo stagerig-os-remote-desktop off` first.
 
 ## Building it
 

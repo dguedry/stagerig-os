@@ -5,6 +5,7 @@ if [ "$1" = remove ] || [ "$1" = purge ]; then
     rm -f /etc/ld.so.conf.d/stagerig-pipewire-jack.conf
     ldconfig || true
     systemctl --global unmask localsearch-3.service tracker-miner-fs-3.service >/dev/null 2>&1 || true
+    if [ -d /run/systemd/system ]; then systemctl reload systemd-logind.service >/dev/null 2>&1 || true; fi
     command -v dconf >/dev/null 2>&1 && dconf update || true
     if [ -e /boot/grub/grub.cfg ] && command -v update-grub >/dev/null 2>&1; then
         update-grub || true
