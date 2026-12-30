@@ -149,6 +149,14 @@ switch SSH off, and keep it off through updates:
 sudo systemctl disable --now ssh.socket ssh.service
 ```
 
+### Moving your Windows plugins to it
+
+On the old computer, open VST Environment ▸ ☰ ▸ **Copy to another computer…** ▸
+**Send over the network (SSH)** and give it the same address. When VST
+Environment next opens on the rig, it offers to finish. It is a move: the old
+computer can no longer use that environment.
+[More about it](https://github.com/dguedry/vstenv#moving-to-a-new-computer).
+
 ### Its desktop, over RDP
 
 Run this once on the rig, or over SSH:

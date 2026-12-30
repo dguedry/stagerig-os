@@ -35,6 +35,7 @@ Depends:
  openssh-server,
  gnome-remote-desktop,
  openssl,
+ rsync,
  curl,
  wget,
  kmod,
