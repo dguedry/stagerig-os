@@ -71,6 +71,7 @@ Once it is installed, these show StageRig, the live host, from the first sound o
 |---|---|---|
 | Kernel options `preempt=full threadirqs rcu_nocbs=all` | `/etc/default/grub.d/99-stagerig.cfg` | The audio thread runs the moment it is due. These are the options Ubuntu Studio boots with |
 | `usbcore.autosuspend=-1` | same file | USB audio and MIDI devices are never put to sleep |
+| The USB controller your audio interface or keyboard is plugged into is answered first (priority 90; other hardware has 50) | `/usr/libexec/stagerig-os/audio-irq`, run by `/usr/lib/udev/rules.d/90-stagerig-audio-irq.rules` | A busy disk or network cannot hold up the interface. Anything else on the same controller, such as a USB disk, comes along |
 | Realtime priority 95, `nice` -19 and unlimited locked memory, for every ordinary user | `/etc/security/limits.d/30-stagerig-audio.conf` | Small buffers only stay clean at realtime priority, and PipeWire takes its full priority (88, above the hardware interrupts) only with both rights. No group to join |
 | PipeWire fixed at 48 kHz | `/usr/share/pipewire/pipewire.conf.d/10-stagerig.conf` | Nothing resamples; no device is reopened mid-song |
 | Sound devices never suspended | `/usr/share/wireplumber/wireplumber.conf.d/51-stagerig-no-suspend.conf` | Waking one costs a click and the first notes |

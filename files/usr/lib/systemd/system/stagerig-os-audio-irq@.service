@@ -1,0 +1,6 @@
+[Unit]
+Description=StageRig OS: USB audio is answered before other hardware (%i)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/stagerig-os/audio-irq

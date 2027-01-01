@@ -39,6 +39,7 @@ Depends:
  curl,
  wget,
  kmod,
+ procps,
  plymouth-theme-spinner,
  plymouth-label,
 Recommends:

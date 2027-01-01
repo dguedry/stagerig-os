@@ -1,3 +1,11 @@
+stagerig-os (0.4.10) stable; urgency=medium
+
+  * The USB controller an audio interface or MIDI keyboard is plugged into is
+    answered before other hardware (interrupt priority 90, where the rest has
+    50), at start and whenever one is plugged in. stagerig-os-check looks at it.
+
+ -- Donnie Guedry <dguedry@gmail.com>  Thu, 31 Dec 2026 20:34:11 -0600
+
 stagerig-os (0.4.9) stable; urgency=medium
 
   * PipeWire's audio runs at realtime priority 88, above the hardware

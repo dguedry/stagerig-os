@@ -98,6 +98,19 @@ if [ "$usb" -gt 0 ]; then
         n=$(basename "$(dirname "$c")"); n=${n#card}
         ok "USB: $(sed -n "s/^ *$n \[[^]]*\]: //p" /proc/asound/cards)"
     done
+    low=0; seen=0
+    for c in /proc/asound/card*/usbid; do
+        n=$(basename "$(dirname "$c")"); dev=$(readlink -f "/sys/class/sound/$n/device"); pci=${dev%%/usb[0-9]*}
+        for irq in $(ls "$pci/msi_irqs" 2>/dev/null || cat "$pci/irq" 2>/dev/null); do
+            p=$(ps -eo rtprio=,comm= | awk -v i="irq/$irq-" 'index($2, i) == 1 {print $1; exit}')
+            [ -n "$p" ] || continue
+            seen=1; [ "$p" -ge 90 ] || low=1
+        done
+    done
+    if [ "$seen" = 1 ]; then
+        [ "$low" = 0 ] && ok "USB audio is answered before other hardware" \
+            || look "USB audio waits its turn among other hardware: unplug it and plug it in again"
+    fi
     look "choose its Pro Audio profile once, in Volume Control (pavucontrol) > Configuration"
 else
     look "no USB audio interface connected; only the computer's own sound"

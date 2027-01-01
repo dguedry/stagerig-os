@@ -1,0 +1,3 @@
+# StageRig OS: when a USB audio interface or MIDI keyboard appears, at start or
+# when it is plugged in, its USB controller is put ahead of other hardware.
+ACTION=="add", SUBSYSTEM=="sound", KERNEL=="card*", SUBSYSTEMS=="usb", TAG+="systemd", ENV{SYSTEMD_WANTS}+="stagerig-os-audio-irq@%k.service"

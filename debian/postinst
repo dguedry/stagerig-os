@@ -60,6 +60,9 @@ if [ "$1" = configure ]; then
     # The out-of-memory daemon's setting for sessions, from the next login on.
     if [ -d /run/systemd/system ]; then systemctl daemon-reload >/dev/null 2>&1 || true; fi
 
+    # USB audio that is connected already; what is plugged in later has its udev rule.
+    if [ -d /run/systemd/system ]; then /usr/libexec/stagerig-os/audio-irq >/dev/null 2>&1 || true; fi
+
     sysctl -q -p /usr/lib/sysctl.d/90-stagerig.conf 2>/dev/null || true
     modprobe -q ntsync 2>/dev/null || true
     # The lid setting, without waiting for a restart. A reload keeps everyone logged in.

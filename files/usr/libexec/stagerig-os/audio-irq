@@ -1,0 +1,24 @@
+#!/bin/sh
+# StageRig OS: the USB controller an audio interface or a keyboard is plugged
+# into is answered before other hardware. Every interrupt runs as a thread
+# (threadirqs), all at priority 50: a disk or the network could hold up the
+# interface. Runs as root each time a sound card appears (udev rule
+# 90-stagerig-audio-irq.rules).
+#
+# 90 is above PipeWire's audio (88), which waits for what these threads bring;
+# they only hand it over, so they take next to no time.
+priority=90
+
+for card in /sys/class/sound/card*; do
+    device=$(readlink -f "$card/device") || continue
+    case "$device" in */usb[0-9]*) ;; *) continue ;; esac
+    controller=${device%%/usb[0-9]*}
+    if [ -d "$controller/msi_irqs" ]; then irqs=$(ls "$controller/msi_irqs")
+    else irqs=$(cat "$controller/irq" 2>/dev/null); fi
+    for irq in $irqs; do
+        ps -eo pid=,comm= | while read -r pid name; do
+            case "$name" in "irq/$irq-"*) chrt -f -p "$priority" "$pid" && echo "$name: priority $priority (${card##*/})" ;; esac
+        done
+    done
+done
+exit 0
