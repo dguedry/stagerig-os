@@ -46,7 +46,7 @@ It only looks, and lists anything marked **FIX** or **LOOK**.
 
 Once it is installed, these show StageRig, the live host, from the first sound on:
 
-- [The basics](https://youtu.be/SSCcOTr5KkA), six minutes: an input, a sound, layers, a guitar and its effects, outputs
+- [The basics](https://youtu.be/FDBtxX58P40), six minutes: a first sound, layers, a guitar and its effects, outputs, the mixer
 - [Songs Deep Dive](https://youtu.be/vR5yD0FFda8): parts, charts, backing tracks, vamps and set lists
 - [Backing Tracks and Vamps](https://youtu.be/uqAeEp8-8nw)
 - [Program Changes: a Sound, the Part, or the Song](https://youtu.be/IduFAPcfQls)
