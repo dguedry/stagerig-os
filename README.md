@@ -127,7 +127,18 @@ sudo stagerig-os-update
 
 That updates Ubuntu, StageRig, StageRig OS, snaps and Flatpaks, and trims
 the disk.
-`stagerig-os-check` reminds you after thirty days.
+`stagerig-os-check` reminds you after thirty days, and says when a newer
+StageRig OS is out.
+
+To know that, the computer asks library.stagerig.org after you log in, at most
+once a day. It sends StageRig OS's version, the distribution's name (`ubuntu`)
+and a random number made once for this computer, and nothing else. The library
+counts the computers that ask; it keeps a keyed hash of the number, never the
+number or your address. Nothing is installed by it. To switch it off:
+
+```sh
+sudo mkdir -p /etc/stagerig-os && sudo touch /etc/stagerig-os/no-update-check
+```
 
 ## Reaching it from another computer
 

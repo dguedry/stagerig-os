@@ -112,6 +112,11 @@ if [ -d /proc/acpi/button/lid ]; then
 fi
 grep -qs 'Unattended-Upgrade "0"' /etc/apt/apt.conf.d/99stagerig-manual-updates && ok "updates only when you ask" \
     || look "automatic updates are on: they can start during a show"
+have=$(dpkg-query -W -f='${Version}' stagerig-os 2>/dev/null)
+newest=$(sed -n 2p "${XDG_CACHE_HOME:-$HOME/.cache}/stagerig-os/update-check" 2>/dev/null)
+if [ -n "$have" ] && [ -n "$newest" ] && dpkg --compare-versions "$have" lt "$newest"; then
+    look "StageRig OS $newest is out, this is $have: sudo stagerig-os-update, when it suits you"
+elif [ -n "$have" ]; then ok "StageRig OS $have"; fi
 stamp=/var/lib/apt/lists; age=$(( ( $(date +%s) - $(stat -c %Y "$stamp" 2>/dev/null || date +%s) ) / 86400 ))
 [ "$age" -le 30 ] && ok "updates were last looked for $age day(s) ago" \
     || look "no updates for $age days: sudo stagerig-os-update, when it suits you"

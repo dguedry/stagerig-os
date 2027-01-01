@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=StageRig OS update check
+Comment=Asks once a day whether there is a newer StageRig OS
+Exec=/usr/libexec/stagerig-os/check-update
+NoDisplay=true
+X-GNOME-Autostart-Delay=45

@@ -1,0 +1,36 @@
+#!/bin/sh
+# StageRig OS: is there a newer version? Asked after a login, at most once a
+# day; it never installs anything. stagerig-os-check shows the answer.
+#
+# The question goes to library.stagerig.org, which also counts the computers
+# that ask. What is sent, and nothing else: StageRig OS's version, the
+# distribution's short name (ubuntu) and a random number made once for this
+# computer. The library keeps a keyed hash of that number, never the number or
+# an address. To switch it off for everyone on this computer:
+#   sudo mkdir -p /etc/stagerig-os && sudo touch /etc/stagerig-os/no-update-check
+
+[ -e /etc/stagerig-os/no-update-check ] && exit 0
+library="${STAGERIG_OS_LIBRARY:-https://library.stagerig.org}"
+id=$(cat /var/lib/stagerig-os/install-id 2>/dev/null)
+version=$(dpkg-query -W -f='${Version}' stagerig-os 2>/dev/null)
+[ -n "$id" ] && [ -n "$version" ] || exit 0
+
+# The day it last asked, then the newest version it heard of.
+answer="${XDG_CACHE_HOME:-$HOME/.cache}/stagerig-os/update-check"
+today=$(date -u +%F)
+[ "$(head -n 1 "$answer" 2>/dev/null)" = "$today" ] && exit 0
+
+# Say so once, before the first time.
+said="${XDG_CONFIG_HOME:-$HOME/.config}/stagerig-os/update-check-said"
+if [ ! -e "$said" ]; then
+    notify-send -a "StageRig OS" -i audio-card "StageRig OS looks for a newer version once a day" \
+        "Nothing installs by itself. What is sent, and how to switch it off: github.com/dguedry/stagerig-os#updates" 2>/dev/null || true
+    mkdir -p "${said%/*}" && : > "$said"
+fi
+
+# shellcheck disable=SC1091
+distro=$(. /etc/os-release; echo "${ID:-linux}")
+reply=$(wget -qO- -T 10 -t 1 \
+    "$library/v1/checkin?app=stagerig-os&v=$version&id=$id&distro=$distro") || exit 0    # offline: at the next login
+newest=$(printf '%s' "$reply" | sed -n 's/.*"version": *"\([0-9][0-9.]*\)".*/\1/p')
+mkdir -p "${answer%/*}" && printf '%s\n%s\n' "$today" "$newest" > "$answer"

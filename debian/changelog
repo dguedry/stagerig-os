@@ -1,3 +1,12 @@
+stagerig-os (0.4.8) stable; urgency=medium
+
+  * After a login, at most once a day, the computer asks whether there is a
+    newer StageRig OS; stagerig-os-check shows the answer and nothing is
+    installed. The question counts the computer, anonymously. The README's
+    Updates section says what is sent and how to switch it off.
+
+ -- Donnie Guedry <dguedry@gmail.com>  Thu, 31 Dec 2026 19:27:41 -0600
+
 stagerig-os (0.4.7) stable; urgency=medium
 
   * rsync is included: VST Environment needs it, with SSH, to send its
