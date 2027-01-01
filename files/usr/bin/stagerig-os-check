@@ -69,6 +69,9 @@ section "Sound system"
 for s in pipewire pipewire-pulse wireplumber; do
     systemctl --user is-active -q "$s" 2>/dev/null && ok "$s is running" || fix "$s is not running"
 done
+prio=$(ps -u "$(id -u)" -Lo rtprio=,comm= 2>/dev/null | awk '$2 ~ /^data-loop/ && $1+0 > m {m=$1+0} END {print m+0}')
+if [ "$prio" -ge 70 ]; then ok "PipeWire's audio runs at realtime priority $prio"
+else fix "PipeWire's audio runs at realtime priority $prio, below the hardware interrupts (50): restart"; fi
 if command -v pw-metadata >/dev/null; then
     m=$(pw-metadata -n settings 0 2>/dev/null)
     val() { sed -n "s/.*key:'$1' value:'\([^']*\)'.*/\1/p" <<<"$m" | head -1; }

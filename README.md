@@ -71,11 +71,14 @@ Once it is installed, these show StageRig, the live host, from the first sound o
 |---|---|---|
 | Kernel options `preempt=full threadirqs rcu_nocbs=all` | `/etc/default/grub.d/99-stagerig.cfg` | The audio thread runs the moment it is due. These are the options Ubuntu Studio boots with |
 | `usbcore.autosuspend=-1` | same file | USB audio and MIDI devices are never put to sleep |
-| Realtime priority 95, unlimited locked memory, for every ordinary user | `/etc/security/limits.d/30-stagerig-audio.conf` | Small buffers only stay clean at realtime priority. No group to join |
+| Realtime priority 95, `nice` -19 and unlimited locked memory, for every ordinary user | `/etc/security/limits.d/30-stagerig-audio.conf` | Small buffers only stay clean at realtime priority, and PipeWire takes its full priority (88, above the hardware interrupts) only with both rights. No group to join |
 | PipeWire fixed at 48 kHz | `/usr/share/pipewire/pipewire.conf.d/10-stagerig.conf` | Nothing resamples; no device is reopened mid-song |
 | Sound devices never suspended | `/usr/share/wireplumber/wireplumber.conf.d/51-stagerig-no-suspend.conf` | Waking one costs a click and the first notes |
 | PipeWire is the JACK server for every JACK program | `/etc/ld.so.conf.d/stagerig-pipewire-jack.conf` | No `pw-jack`, no second sound server |
 | `vm.swappiness = 10` | `/usr/lib/sysctl.d/90-stagerig.conf` | Samples stay in memory |
+| No memory set aside for kernel crash reports | `/etc/default/grub.d/zz-stagerig-no-crashdump.cfg` | Gives back 512 MB to 4 GB, by the size of the computer |
+| Ubuntu's out-of-memory daemon kept out of your session | `/usr/lib/systemd/system/user@.service.d/90-stagerig-no-oomd.conf` | It ends programs when memory is tight, and a login started it even when it was switched off |
+| No "Updates Available" pop-up | `/usr/share/glib-2.0/schemas/90_stagerig-os.gschema.override` | It opened over the desktop after a login |
 | `ntsync` loaded at start | `/usr/lib/modules-load.d/stagerig-os.conf` | Windows plugins use far less CPU |
 | No automatic updates (apt and snap) | `/etc/apt/apt.conf.d/99stagerig-manual-updates`, `stagerig-os-hold-snap-refresh.service` | Nothing downloads or restarts during a show |
 | Screen never blanks, computer never sleeps | `/etc/dconf/db/local.d/00-stagerig` | Defaults; Settings can still change them |
