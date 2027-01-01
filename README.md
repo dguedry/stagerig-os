@@ -129,8 +129,14 @@ Because nothing updates by itself, do it when it suits you, not before a show:
 sudo stagerig-os-update
 ```
 
-That updates Ubuntu, StageRig, StageRig OS, snaps and Flatpaks, and trims
-the disk.
+That updates Ubuntu, StageRig, StageRig OS, snaps and Flatpaks (VST Environment
+is one), and trims the disk. The ordinary way works too, for everything but the
+snaps, the Flatpaks and the trim:
+
+```sh
+sudo apt update && sudo apt upgrade
+```
+
 `stagerig-os-check` reminds you after thirty days, and says when a newer
 StageRig OS is out.
 
@@ -195,6 +201,22 @@ Sharing** in **Settings ▸ System ▸ Remote Desktop** instead.
 
 `sudo stagerig-os-remote-desktop off` switches Remote Login off. With Ubuntu's
 firewall on, let it through with `sudo ufw allow 3389/tcp`.
+
+## The realtime kernel, if you want it
+
+The normal kernel, set up as above, is enough for most rigs. If small buffers
+still drop out under load, try Ubuntu's realtime kernel:
+
+```sh
+sudo stagerig-os-realtime-kernel        # install it; restart afterwards
+sudo stagerig-os-realtime-kernel off    # back to the normal kernel
+```
+
+It answers more evenly under load and is a little slower overall, so compare the
+ERR column of `pw-top` with both. It updates with everything else. The normal
+kernel stays installed: should the computer not start, hold Shift or press Esc
+as it starts and choose it under *Advanced options*. It is not for computers
+that use NVIDIA's own graphics driver, and the command says so.
 
 ## When your audio interface arrives
 

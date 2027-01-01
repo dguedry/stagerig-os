@@ -1,0 +1,75 @@
+#!/bin/sh
+# StageRig OS: Ubuntu's realtime kernel, if you want it.
+#
+#   sudo stagerig-os-realtime-kernel          install it and start with it from now on
+#   sudo stagerig-os-realtime-kernel off      go back to the normal kernel, and remove it
+#   sudo stagerig-os-realtime-kernel status   show which one is running
+#
+# The normal kernel, set up for low latency, is enough for most rigs. The
+# realtime one keeps its promises tighter under load, at the cost of a little
+# speed. The normal kernel stays installed: should the computer not start, hold
+# Shift or press Esc as it starts, and choose it under "Advanced options".
+set -e
+
+usage() { sed -n '4,6p' "$0" | sed 's/^# \{0,1\}//'; }
+case "${1:-on}" in
+    on|off|status) ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+order=/etc/default/grub.d/95-stagerig-kernel-choice.cfg
+running_realtime() { [ "$(cat /sys/kernel/realtime 2>/dev/null)" = 1 ]; }
+installed() { dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' 'linux-*realtime*' 2>/dev/null | awk '$1 ~ /^i/ {print $2}'; }
+prefer() {   # the kind of kernel the boot menu starts with
+    printf '# StageRig OS: written by stagerig-os-realtime-kernel.\nexport GRUB_FLAVOUR_ORDER="%s"\n' "$1" > "$order"
+    update-grub >/dev/null 2>&1
+}
+
+if [ "${1:-on}" = status ]; then
+    if running_realtime; then echo "Running the realtime kernel ($(uname -r))."
+    else echo "Running the normal kernel ($(uname -r))."; fi
+    if [ -n "$(installed)" ]; then
+        if grep -q '"realtime"' "$order" 2>/dev/null; then echo "The realtime kernel is installed, and the computer starts with it."
+        else echo "The realtime kernel is installed, and the computer starts with the normal one."; fi
+    else echo "The realtime kernel is not installed."; fi
+    exit 0
+fi
+
+[ "$(id -u)" -eq 0 ] || { echo "Run it with sudo: sudo stagerig-os-realtime-kernel" >&2; exit 1; }
+
+if [ "${1:-on}" = off ]; then
+    if [ -z "$(installed)" ]; then rm -f "$order"; echo "The realtime kernel is not installed."; exit 0; fi
+    if running_realtime; then
+        prefer generic
+        echo "The computer starts with the normal kernel from now on. Restart, then run"
+        echo "this again to remove the realtime kernel."
+        exit 0
+    fi
+    # shellcheck disable=SC2046
+    apt-get purge $(installed)
+    rm -f "$order"
+    update-grub >/dev/null 2>&1
+    echo "The realtime kernel is removed."
+    exit 0
+fi
+
+if [ -e /proc/driver/nvidia/version ] || dpkg-query -W -f='${db:Status-Abbrev}\n' 'nvidia-driver-*' 2>/dev/null | grep -q '^i'; then
+    echo "This computer uses NVIDIA's own graphics driver, which does not support the" >&2
+    echo "realtime kernel: the desktop might not start. Nothing was changed." >&2
+    exit 1
+fi
+if [ "$(df --output=avail -m /boot | tail -n 1)" -lt 300 ]; then
+    echo "There is not enough room in /boot for another kernel (300 MB). Nothing was changed." >&2
+    exit 1
+fi
+# The same line of kernels as the normal one: a newer Ubuntu point release has its own.
+package=linux-realtime
+if dpkg-query -W -f='${db:Status-Abbrev}\n' 'linux-image-generic-hwe-26.04' 2>/dev/null | grep -q '^i'; then package=linux-realtime-hwe-26.04; fi
+apt-get update
+apt-get install "$package"
+[ -n "$(installed)" ] || { echo "The realtime kernel was not installed. Nothing else was changed." >&2; exit 1; }
+prefer realtime
+echo
+echo "The realtime kernel is installed. Restart to use it, then run stagerig-os-check."
+echo "To go back: sudo stagerig-os-realtime-kernel off"

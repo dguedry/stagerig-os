@@ -22,7 +22,7 @@ jobs:
       - name: Check the scripts
         run: |
           shellcheck -S warning install.sh scripts/build-apt-repo files/usr/bin/stagerig-os-check \
-                     files/usr/sbin/stagerig-os-update files/usr/sbin/stagerig-os-remote-desktop files/usr/libexec/stagerig-os/first-login files/usr/libexec/stagerig-os/check-update files/usr/libexec/stagerig-os/audio-irq \
+                     files/usr/sbin/stagerig-os-update files/usr/sbin/stagerig-os-remote-desktop files/usr/sbin/stagerig-os-realtime-kernel files/usr/libexec/stagerig-os/first-login files/usr/libexec/stagerig-os/check-update files/usr/libexec/stagerig-os/audio-irq \
                      debian/postinst debian/prerm debian/postrm
           python3 -c "import yaml,sys; yaml.safe_load(open('autoinstall.yaml'))"
           python3 -m py_compile scripts/make-wallpapers files/usr/libexec/stagerig-os/fit-wallpaper files/usr/libexec/stagerig-os/pin-dock files/usr/libexec/stagerig-os/bookmark-c-drive

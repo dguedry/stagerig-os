@@ -2,6 +2,7 @@
 set -e
 
 if [ "$1" = purge ]; then
+    rm -f /etc/default/grub.d/95-stagerig-kernel-choice.cfg
     rm -f /var/lib/stagerig-os/install-id /etc/stagerig-os/no-update-check
     rmdir /var/lib/stagerig-os /etc/stagerig-os 2>/dev/null || true
 fi
